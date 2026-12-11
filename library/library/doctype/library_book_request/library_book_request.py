@@ -11,7 +11,8 @@ student's Customer.
 
 The public form must not reveal names or quota figures. The web form returns the saved document
 to the browser, so a public submission keeps only what the visitor typed (and the matching IDs);
-the student's name, class, stream and quota are written to the database after the insert.
+the student's name, class, stream and quota are written to the database after the insert, and
+cleared from the in-memory copy at the end of the save (the notification reloads it).
 """
 
 import frappe
@@ -30,6 +31,10 @@ REJECTED = "Rejected"
 STAFF_ROLES = {"Librarian", "Library Manager", "System Manager"}
 # What the visitor fills in; only library staff may change these afterwards.
 INPUT_FIELDS = ("student_id", "teacher_email", "category", "book", "requested_qty")
+# Filled for staff (compute_details); never sent back to the public form's visitor.
+PRIVATE_FIELDS = ("student_name", "student_class", "year_group", "stream", "stream_approvers", "approver_name",
+	"billing_type", "quota_period", "allowed", "taken", "remaining", "free_qty", "billable_qty", "over_quota",
+	"rate", "billable_amount")
 
 
 def is_library_staff(user=None):
@@ -173,6 +178,12 @@ class LibraryBookRequest(Document):
 	def on_change(self):
 		if "messages_were_muted" in self.flags:
 			frappe.flags.mute_messages = self.flags.pop("messages_were_muted")
+		if self.flags.public:
+			# After the insert the notification reloads this document from the database
+			# (Frappe's evaluate_alert), and the web form then returns it to the visitor: clear
+			# the private fields in memory, last thing in the save. The database keeps them.
+			for fieldname in PRIVATE_FIELDS:
+				self.set(fieldname, None)
 
 	def before_submit(self):
 		if self.workflow_state != ISSUED:
