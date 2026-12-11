@@ -9,7 +9,6 @@ from frappe.utils import cint
 
 class LibraryCategory(Document):
 	def validate(self):
-		self.billing_type = self.billing_type or "Prepaid"
 		seen = set()
 		for row in self.quotas:
 			if cint(row.year_group) <= 0:
