@@ -18,8 +18,9 @@ ASSIGNMENT_RULE = "Library Book Request Approver"
 PENDING_APPROVAL = "Pending Academic Approval"
 PENDING_LIBRARY = "Pending Library"
 
-# Created if missing, never changed: "Issued", "Rejected" and the actions may serve other workflows.
-WORKFLOW_STATES = {PENDING_APPROVAL: "Warning", PENDING_LIBRARY: "Info", "Issued": "Success", "Rejected": "Danger"}
+# Created if missing, never changed: "Issued", "Rejected", "Cancelled" and the actions may serve other workflows.
+WORKFLOW_STATES = {PENDING_APPROVAL: "Warning", PENDING_LIBRARY: "Info", "Issued": "Success", "Rejected": "Danger",
+	"Cancelled": "Inverse"}
 WORKFLOW_ACTIONS = ("Approve", "Reject", "Issue")
 # The teacher named on the request, or an approver of the student's stream (Library Settings).
 APPROVER_CONDITION = 'frappe.session.user == doc.approver or frappe.session.user in (doc.stream_approvers or "").split()'
@@ -144,6 +145,9 @@ def workflow_doc():
 			state(PENDING_LIBRARY, "0", "Librarian"),
 			state("Issued", "1", "Librarian"),
 			state("Rejected", "0", "Library Manager"),
+			# No transition leads here: the Library Manager cancels an issued request (which cancels its
+			# issuance and bill) and Frappe moves it to this state, so the list never shows it as Issued.
+			state("Cancelled", "2", "Library Manager"),
 		],
 		"transitions": [
 			transition(PENDING_APPROVAL, "Approve", PENDING_LIBRARY, ROLE, APPROVER_CONDITION),
