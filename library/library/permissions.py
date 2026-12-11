@@ -66,3 +66,39 @@ def has_member_permission(doc, ptype=None, user=None):
 		return False
 	member = doc.name if doc.doctype == "Library Member" else doc.get("member")
 	return member in _own_members(user)
+
+
+# Library Book Request: library staff see every request; a Library Approver sees the requests
+# naming them as the teacher and those of the streams they approve (Library Settings).
+
+def _sees_all_requests(user):
+	return user == "Administrator" or bool(STAFF_ROLES & set(frappe.get_roles(user)))
+
+
+def approver_streams(user):
+	from library.library import school
+
+	rows = frappe.get_all("Library Stream Approver",
+		filters={"parent": "Library Settings", "parenttype": "Library Settings"}, fields=["stream", "approvers"])
+	return sorted({r.stream for r in rows if user in school.parse_users(r.approvers)})
+
+
+def book_request_query(user=None):
+	user = user or frappe.session.user
+	if _sees_all_requests(user):
+		return ""
+	condition = f"`tabLibrary Book Request`.`approver` = {frappe.db.escape(user)}"
+	streams = approver_streams(user)
+	if streams:
+		values = ", ".join(frappe.db.escape(s) for s in streams)
+		condition += f" or `tabLibrary Book Request`.`stream` in ({values})"
+	return f"({condition})"
+
+
+def has_book_request_permission(doc, ptype=None, user=None):
+	user = user or frappe.session.user
+	if _sees_all_requests(user):
+		return True
+	if doc.get("approver") == user:
+		return True
+	return bool(doc.get("stream")) and doc.get("stream") in approver_streams(user)

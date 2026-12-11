@@ -7,3 +7,4 @@ library.patches.v2_0.create_library_manager_role
 # Patches added in this section will be executed after doctypes are migrated
 library.patches.v2_0.fill_member_status_and_user
 library.patches.v2_0.remove_old_dashboard_records
+library.patches.v2_1.setup_book_requests

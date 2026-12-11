@@ -1,0 +1,14 @@
+<p>Dear {{ request.approver_name or "Teacher" }},</p>
+<p>A student has asked the library for books and named you as their teacher. Please confirm the request.</p>
+<table cellpadding="4">
+	<tr><td><b>Request</b></td><td>{{ doc.name }}</td></tr>
+	<tr><td><b>Student</b></td><td>{{ request.student_name }} ({{ doc.student }}){% if request.student_class %}, class {{ request.student_class }}{% endif %}</td></tr>
+	<tr><td><b>Book</b></td><td>{{ doc.book_title }} ({{ doc.category }})</td></tr>
+	<tr><td><b>Copies requested</b></td><td>{{ doc.requested_qty }}</td></tr>
+	{% if request.billing_type == "Prepaid" %}
+	<tr><td><b>Free quota</b></td><td>{{ request.remaining }} of {{ request.allowed }} free copies left{% if request.over_quota %}; {{ request.billable_qty }} would be billed to the student's account{% endif %}</td></tr>
+	{% elif request.billing_type == "Billable" %}
+	<tr><td><b>Billing</b></td><td>Every copy is billed to the student's account</td></tr>
+	{% endif %}
+</table>
+<p><a href="{{ request_url }}">Open the request</a> to approve it, lower the number of copies, or reject it.</p>

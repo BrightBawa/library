@@ -1,0 +1,20 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-11 12:00:00.000000",
+  "name": "Pending Academic Approval",
+  "style": "Warning",
+  "workflow_state_name": "Pending Academic Approval"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": "",
+  "modified": "2026-12-11 12:00:00.000000",
+  "name": "Pending Library",
+  "style": "Info",
+  "workflow_state_name": "Pending Library"
+ }
+]

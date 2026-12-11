@@ -29,6 +29,7 @@
   "references_section",
   "sales_invoice",
   "stock_entry",
+  "book_request",
   "column_break_refs",
   "issued_by",
   "remarks",
@@ -212,6 +213,15 @@
    "read_only": 1
   },
   {
+   "fieldname": "book_request",
+   "fieldtype": "Link",
+   "label": "Book Request",
+   "options": "Library Book Request",
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
    "fieldname": "column_break_refs",
    "fieldtype": "Column Break"
   },
@@ -241,7 +251,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-10 15:30:00.000000",
+ "modified": "2026-12-11 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Library",
  "name": "Library Book Issuance",

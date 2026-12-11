@@ -2,6 +2,10 @@
  "app": "library",
  "charts": [
   {
+   "chart_name": "Library Quota Used Up",
+   "label": "Library Quota Used Up"
+  },
+  {
    "chart_name": "Library Issuances per Month",
    "label": "Library Issuances per Month"
   },
@@ -30,7 +34,7 @@
    "label": "Library Loans vs Returns"
   }
  ],
- "content": "[{\"id\": \"hdr_glance\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Library at a glance</b></span>\", \"col\": 12}}, {\"id\": \"card_0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Books in Stock\", \"col\": 3}}, {\"id\": \"card_1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Copies on Loan\", \"col\": 3}}, {\"id\": \"card_2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Overdue Loans\", \"col\": 3}}, {\"id\": \"card_3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Issuances This Month\", \"col\": 3}}, {\"id\": \"card_4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Amount Billed This Term\", \"col\": 3}}, {\"id\": \"card_5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Free Books This Term\", \"col\": 3}}, {\"id\": \"card_6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Active Members\", \"col\": 3}}, {\"id\": \"card_7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Unpaid Fines\", \"col\": 3}}, {\"id\": \"card_8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Uncleared Students\", \"col\": 3}}, {\"id\": \"card_9\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Class Sets on Loan\", \"col\": 3}}, {\"id\": \"hdr_trends\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Trends</b></span>\", \"col\": 12}}, {\"id\": \"chart_0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Issuances per Month\", \"col\": 6}}, {\"id\": \"chart_1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Amount Billed per Month\", \"col\": 6}}, {\"id\": \"chart_2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Billed vs Free\", \"col\": 4}}, {\"id\": \"chart_3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Top Books Issued\", \"col\": 8}}, {\"id\": \"chart_4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Stock by Category\", \"col\": 6}}, {\"id\": \"chart_5\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Issuances by Class\", \"col\": 6}}, {\"id\": \"chart_6\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Loans vs Returns\", \"col\": 12}}, {\"id\": \"hdr_actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick actions</b></span>\", \"col\": 12}}, {\"id\": \"shortcut_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Library Book\", \"col\": 3}}, {\"id\": \"shortcut_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Library Member\", \"col\": 3}}, {\"id\": \"shortcut_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Issue Book\", \"col\": 3}}, {\"id\": \"shortcut_3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Return Book\", \"col\": 3}}, {\"id\": \"shortcut_4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Reservations\", \"col\": 3}}, {\"id\": \"shortcut_5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Dashboard\", \"col\": 3}}, {\"id\": \"shortcut_6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Issuance\", \"col\": 3}}, {\"id\": \"shortcut_7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bulk Issue\", \"col\": 3}}, {\"id\": \"shortcut_8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Request Stock\", \"col\": 3}}, {\"id\": \"hdr_library\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Library</b></span>\", \"col\": 12}}, {\"id\": \"linkcard_0\", \"type\": \"card\", \"data\": {\"card_name\": \"Catalogue\", \"col\": 4}}, {\"id\": \"linkcard_1\", \"type\": \"card\", \"data\": {\"card_name\": \"Circulation\", \"col\": 4}}, {\"id\": \"linkcard_2\", \"type\": \"card\", \"data\": {\"card_name\": \"Issuance and Billing\", \"col\": 4}}, {\"id\": \"linkcard_3\", \"type\": \"card\", \"data\": {\"card_name\": \"School Operations\", \"col\": 4}}, {\"id\": \"linkcard_4\", \"type\": \"card\", \"data\": {\"card_name\": \"Members\", \"col\": 4}}, {\"id\": \"linkcard_5\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"linkcard_6\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "content": "[{\"id\": \"hdr_trends\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Trends</b></span>\", \"col\": 12}}, {\"id\": \"chart_quota\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Quota Used Up\", \"col\": 6}}, {\"id\": \"chart_0\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Issuances per Month\", \"col\": 6}}, {\"id\": \"chart_1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Amount Billed per Month\", \"col\": 6}}, {\"id\": \"chart_2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Billed vs Free\", \"col\": 4}}, {\"id\": \"chart_3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Top Books Issued\", \"col\": 8}}, {\"id\": \"chart_4\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Stock by Category\", \"col\": 6}}, {\"id\": \"chart_5\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Issuances by Class\", \"col\": 6}}, {\"id\": \"chart_6\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Library Loans vs Returns\", \"col\": 12}}, {\"id\": \"hdr_glance\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Library at a glance</b></span>\", \"col\": 12}}, {\"id\": \"card_0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Books in Stock\", \"col\": 3}}, {\"id\": \"card_1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Copies on Loan\", \"col\": 3}}, {\"id\": \"card_2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Overdue Loans\", \"col\": 3}}, {\"id\": \"card_3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Issuances This Month\", \"col\": 3}}, {\"id\": \"card_4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Amount Billed This Term\", \"col\": 3}}, {\"id\": \"card_5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Free Books This Term\", \"col\": 3}}, {\"id\": \"card_6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Active Members\", \"col\": 3}}, {\"id\": \"card_7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Unpaid Fines\", \"col\": 3}}, {\"id\": \"card_8\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Uncleared Students\", \"col\": 3}}, {\"id\": \"card_9\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Library Class Sets on Loan\", \"col\": 3}}, {\"id\": \"hdr_actions\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick actions</b></span>\", \"col\": 12}}, {\"id\": \"shortcut_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Library Book\", \"col\": 3}}, {\"id\": \"shortcut_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Library Member\", \"col\": 3}}, {\"id\": \"shortcut_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Issue Book\", \"col\": 3}}, {\"id\": \"shortcut_3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Return Book\", \"col\": 3}}, {\"id\": \"shortcut_4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Reservations\", \"col\": 3}}, {\"id\": \"shortcut_5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Library Dashboard\", \"col\": 3}}, {\"id\": \"shortcut_6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Issuance\", \"col\": 3}}, {\"id\": \"shortcut_7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bulk Issue\", \"col\": 3}}, {\"id\": \"shortcut_8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Request Stock\", \"col\": 3}}, {\"id\": \"shortcut_requests\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Book Requests\", \"col\": 3}}, {\"id\": \"hdr_library\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Library</b></span>\", \"col\": 12}}, {\"id\": \"linkcard_0\", \"type\": \"card\", \"data\": {\"card_name\": \"Catalogue\", \"col\": 4}}, {\"id\": \"linkcard_1\", \"type\": \"card\", \"data\": {\"card_name\": \"Circulation\", \"col\": 4}}, {\"id\": \"linkcard_2\", \"type\": \"card\", \"data\": {\"card_name\": \"Issuance and Billing\", \"col\": 4}}, {\"id\": \"linkcard_3\", \"type\": \"card\", \"data\": {\"card_name\": \"School Operations\", \"col\": 4}}, {\"id\": \"linkcard_4\", \"type\": \"card\", \"data\": {\"card_name\": \"Members\", \"col\": 4}}, {\"id\": \"linkcard_5\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"linkcard_6\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "creation": "2025-12-16 10:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -125,7 +129,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Issuance and Billing",
-   "link_count": 2,
+   "link_count": 3,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -146,6 +150,16 @@
    "label": "Library Bulk Issue",
    "link_count": 0,
    "link_to": "Library Bulk Issue",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Library Book Request",
+   "link_count": 0,
+   "link_to": "Library Book Request",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -337,7 +351,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-11-10 16:00:00.000000",
+ "modified": "2026-12-11 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Library",
  "name": "Library",
@@ -473,6 +487,16 @@
    "label": "Request Stock",
    "link_to": "Library Book",
    "stats_filter": "{\"book_type\": \"Issue\"}",
+   "type": "DocType"
+  },
+  {
+   "color": "orange",
+   "doc_view": "List",
+   "format": "{} waiting",
+   "icon": "list",
+   "label": "Book Requests",
+   "link_to": "Library Book Request",
+   "stats_filter": "{\"workflow_state\": [\"in\", [\"Pending Academic Approval\", \"Pending Library\"]]}",
    "type": "DocType"
   }
  ],

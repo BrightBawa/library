@@ -4,6 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.utils import cint
 
 
 class LibrarySettings(Document):
@@ -13,6 +14,40 @@ class LibrarySettings(Document):
 		if self.auto_create_members_from_employees and not self.employee_membership_type:
 			frappe.throw(_("Select the membership type for employees."))
 		self.validate_company_records()
+		self.validate_stream_approvers()
+
+	def validate_stream_approvers(self):
+		from library.library import school
+
+		without_role = set()
+		for row in self.stream_approvers:
+			row.stream = (row.stream or "").strip()
+			if cint(row.year_from) <= 0 or cint(row.year_to) < cint(row.year_from):
+				frappe.throw(_("Stream row {0}: enter Year From and Year To, e.g. 10 and 13.").format(row.idx))
+			letters = school.parse_letters(row.class_letters)
+			if any(len(letter) != 1 or not letter.isalpha() for letter in letters):
+				frappe.throw(_("Stream row {0}: class letters are single letters separated by commas, e.g. C, S.").format(row.idx))
+			row.class_letters = ", ".join(sorted(letters))
+			users = []
+			for token in school.parse_users(row.approvers):
+				user = frappe.db.get_value("User", {"name": token, "enabled": 1})
+				if not user:
+					frappe.throw(_("Stream row {0}: {1} is not an enabled user.").format(row.idx, token))
+				if user not in users:
+					users.append(user)
+				if "Library Approver" not in frappe.get_roles(user):
+					without_role.add(user)
+			if not users:
+				frappe.throw(_("Stream row {0}: add at least one approver.").format(row.idx))
+			row.approvers = "\n".join(users)
+		if without_role:
+			frappe.msgprint(_("These approvers do not have the Library Approver role, so they cannot approve yet: {0}").format(
+				", ".join(sorted(without_role))), indicator="orange", alert=True)
+
+	def on_update(self):
+		from library.library.doctype.library_book_request.library_book_request import refresh_stream_approvers
+
+		refresh_stream_approvers()
 
 	def validate_company_records(self):
 		"""Warehouses, accounts and cost center must be leaves of the selected company."""

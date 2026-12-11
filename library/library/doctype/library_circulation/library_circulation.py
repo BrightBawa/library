@@ -71,6 +71,12 @@ class LibraryCirculation(Document):
 			frappe.throw(_("The rental fee cannot be negative."))
 		if flt(self.rental_fee) and not billing.member_customer(self.member):
 			frappe.throw(_("Rental fees are billed to a student's Customer; {0} has none.").format(member.full_name))
+		if flt(self.rental_fee):
+			settings = frappe.db.get_value("Library Settings", None, ["rental_item", "rental_income_account"], as_dict=True)
+			if not (settings.rental_item and settings.rental_income_account):
+				frappe.throw(_("A rental fee needs the Rental Item and Rental Income Account in Library Settings, "
+					"which are not set. Lend the book free (rental fee 0), or ask the Library Manager to set them."),
+					title=_("Rental fee not set up"))
 
 	def get_open_issue(self):
 		if not self.book_copy:

@@ -1,0 +1,69 @@
+{
+ "actions": [],
+ "creation": "2026-12-11 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "stream",
+  "year_from",
+  "year_to",
+  "class_letters",
+  "approvers"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "stream",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Stream",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "year_from",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Year From",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "year_to",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Year To",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "class_letters",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Class Letters",
+   "description": "Separated by commas, e.g. C, S. Empty: any letter."
+  },
+  {
+   "columns": 4,
+   "fieldname": "approvers",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Approvers",
+   "reqd": 1,
+   "description": "User IDs (school emails), one per line."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-11 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Library",
+ "name": "Library Stream Approver",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

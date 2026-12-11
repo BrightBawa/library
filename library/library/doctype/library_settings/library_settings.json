@@ -51,7 +51,10 @@
         "column_break_student_billing",
         "bill_fines_to_customer",
         "fine_item",
-        "fine_income_account"
+        "fine_income_account",
+        "book_request_section",
+        "quota_period",
+        "stream_approvers"
     ],
     "fields": [
         {
@@ -318,7 +321,8 @@
             "fieldname": "rental_income_account",
             "fieldtype": "Link",
             "label": "Rental Income Account",
-            "options": "Account"
+            "options": "Account",
+            "description": "Optional. Needed only when a loan carries a rental fee; loans are free by default."
         },
         {
             "fieldname": "column_break_student_billing",
@@ -346,12 +350,32 @@
             "options": "Account",
             "depends_on": "eval:doc.bill_fines_to_customer",
             "mandatory_depends_on": "eval:doc.bill_fines_to_customer"
+        },
+        {
+            "fieldname": "book_request_section",
+            "fieldtype": "Section Break",
+            "label": "Book Requests and Free Quota"
+        },
+        {
+            "fieldname": "quota_period",
+            "fieldtype": "Select",
+            "label": "Quota Period",
+            "options": "Academic Year\nAcademic Term",
+            "default": "Academic Year",
+            "description": "Free copies of Prepaid categories are counted per Academic Year or per Academic Term."
+        },
+        {
+            "fieldname": "stream_approvers",
+            "fieldtype": "Table",
+            "label": "Stream Approvers",
+            "options": "Library Stream Approver",
+            "description": "Besides the teacher named on a request, these users may approve requests of students in the stream. A student's stream comes from the class name: 10C1 is Year 10, letter C. The first matching row is used. Approvers need the Library Approver role."
         }
     ],
     "index_web_pages_for_search": 1,
     "issingle": 1,
     "links": [],
-    "modified": "2026-11-10 13:00:00.000000",
+    "modified": "2026-12-11 12:00:00.000000",
     "modified_by": "Administrator",
     "module": "Library",
     "name": "Library Settings",

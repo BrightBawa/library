@@ -5,8 +5,13 @@ Enrollment). A site's own Student.custom_class is read only if that field exists
 library does not depend on any other app.
 """
 
+import re
+
 import frappe
-from frappe.utils import getdate, today
+from frappe.utils import cint, getdate, today
+
+# A class name starts with its year number and the stream letter: 10C1 is Year 10, letter C.
+CLASS_PATTERN = re.compile(r"^\s*(\d{1,2})\s*([A-Za-z]?)")
 
 
 def current_academic_year():
@@ -24,6 +29,57 @@ def current_academic_term():
 	return frappe.db.get_value("Academic Term",
 		{"term_start_date": ["<=", today()], "term_end_date": [">=", today()]},
 		["name", "term_start_date", "term_end_date"], as_dict=True)
+
+
+def academic_term_for(date):
+	"""The Academic Term whose dates include the date, else the current term."""
+	term = frappe.db.get_value("Academic Term",
+		{"term_start_date": ["<=", getdate(date)], "term_end_date": [">=", getdate(date)]},
+		["name", "term_start_date", "term_end_date"], as_dict=True, order_by="term_start_date desc")
+	return term or current_academic_term()
+
+
+def year_group(student_class):
+	"""10 for class 10C1; None when the class name does not start with a year number."""
+	match = CLASS_PATTERN.match(student_class or "")
+	return cint(match.group(1)) if match else None
+
+
+def class_letter(student_class):
+	"""C for class 10C1; empty when there is no letter after the year."""
+	match = CLASS_PATTERN.match(student_class or "")
+	return match.group(2).upper() if match and match.group(2) else ""
+
+
+def stream_for(student_class):
+	"""The first Library Settings stream row covering the class's year and letter, or None."""
+	year = year_group(student_class)
+	if year is None:
+		return None
+	letter = class_letter(student_class)
+	rows = frappe.get_all("Library Stream Approver",
+		filters={"parent": "Library Settings", "parenttype": "Library Settings"},
+		fields=["stream", "year_from", "year_to", "class_letters", "approvers"], order_by="idx asc")
+	for row in rows:
+		letters = parse_letters(row.class_letters)
+		if cint(row.year_from) <= year <= cint(row.year_to) and (not letters or letter in letters):
+			return row
+	return None
+
+
+def parse_letters(text):
+	"""{"C", "S"} for "C, S"; an empty set means any letter."""
+	return {token.upper() for token in re.split(r"[\s,;/]+", text or "") if token}
+
+
+def parse_users(text):
+	"""User IDs from a text of one per line (commas also accepted), in order, no repeats."""
+	users = []
+	for token in re.split(r"[\s,;]+", text or ""):
+		token = token.strip()
+		if token and token not in users:
+			users.append(token)
+	return users
 
 
 def _has_custom_class():

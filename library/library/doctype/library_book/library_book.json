@@ -179,7 +179,8 @@
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "Lending: copies are lent and returned through Library Circulation. Issue: the student keeps it (exercise books, textbooks); issued from the library warehouse."
+   "description": "Set from the category when it has one: Rental categories lend, the others issue.",
+   "read_only_depends_on": "eval:doc.category"
   },
   {
    "fieldname": "item",
@@ -209,19 +210,19 @@
    "default": "0",
    "in_standard_filter": 1,
    "depends_on": "eval:doc.book_type=='Issue'",
-   "description": "Billed to the student's account when issued. Unticked: issued free."
+   "description": "Set from the category when it has one (ticked for Billable categories). Without a category: ticked = billed when issued, unticked = free.",
+   "read_only_depends_on": "eval:doc.category"
   },
   {
    "fieldname": "rate",
    "fieldtype": "Currency",
-   "label": "Rate",
-   "depends_on": "eval:doc.book_type=='Issue' && doc.is_billable",
-   "description": "Taken from the selling price list when empty; you can change it."
+   "label": "Price",
+   "description": "Billed per copy: every copy of a Billable category, copies over the free quota of a Prepaid category. Taken from the selling price list when empty."
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-10 13:00:00.000000",
+ "modified": "2026-12-11 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Library",
  "name": "Library Book",
@@ -273,5 +274,6 @@
  "naming_rule": "Expression",
  "title_field": "book_title",
  "image_field": "image",
- "search_fields": "book_title,author,isbn"
+ "search_fields": "book_title,author,isbn",
+ "show_title_field_in_link": 1
 }

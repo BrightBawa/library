@@ -51,6 +51,9 @@ has_permission = {
     doctype: "library.library.permissions.has_member_permission"
     for doctype in permission_query_conditions
 }
+# A Library Approver sees the requests naming them and those of the streams they approve.
+permission_query_conditions["Library Book Request"] = "library.library.permissions.book_request_query"
+has_permission["Library Book Request"] = "library.library.permissions.has_book_request_permission"
 
 # Scheduled Tasks
 scheduler_events = {
@@ -64,11 +67,13 @@ scheduler_events = {
     ],
 }
 
-# Fixtures: the library's roles, its Role Profile, and the Custom Fields linking Sales
-# Invoice, Stock Entry and Stock Reconciliation to library records. Dashboards, charts,
-# number cards and the workspace are standard module records under library/library/*,
-# synchronized by migrate; importing them as fixtures would edit protected standard
-# records (see cd890a7).
+# Fixtures: the library's roles, its Role Profile, the Custom Fields linking Sales
+# Invoice, Stock Entry and Stock Reconciliation to library records, and the book request
+# workflow (its two new states) and assignment rule. Dashboards, charts, number cards, the
+# workspace, the request web form and its notification are standard module records under
+# library/library/*, synchronized by migrate; importing them as fixtures would edit
+# protected standard records (see cd890a7). Fixtures are re-imported on every migrate, so
+# change the workflow and assignment rule here, not in the desk.
 LIBRARY_CUSTOM_FIELDS = [
     f"{dt}-{field}"
     for dt, fields in (
@@ -79,11 +84,15 @@ LIBRARY_CUSTOM_FIELDS = [
     for field in fields
 ]
 fixtures = [
-    {"dt": "Role", "filters": [["name", "in", ["Librarian", "Library Manager", "Library Member"]]]},
+    {"dt": "Role", "filters": [["name", "in", ["Librarian", "Library Manager", "Library Member", "Library Approver"]]]},
     {"dt": "Role Profile", "filters": [["name", "in", ["Library Manager"]]]},
     {"dt": "Custom Field", "filters": [["name", "in", LIBRARY_CUSTOM_FIELDS]]},
     # A standard DocType cannot name its default print format itself.
     {"dt": "Property Setter", "filters": [["name", "in", ["Library Book Issuance-main-default_print_format"]]]},
+    # "Issued" and "Rejected", and the actions, are shared with other workflows: install.py creates them if missing.
+    {"dt": "Workflow State", "filters": [["name", "in", ["Pending Academic Approval", "Pending Library"]]]},
+    {"dt": "Workflow", "filters": [["name", "in", ["Library Book Request Workflow"]]]},
+    {"dt": "Assignment Rule", "filters": [["name", "in", ["Library Book Request Approver"]]]},
 ]
 
 # Apps

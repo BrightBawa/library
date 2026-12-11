@@ -1,0 +1,370 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-12-11 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "student_id",
+  "teacher_email",
+  "column_break_request",
+  "category",
+  "book",
+  "book_title",
+  "requested_qty",
+  "workflow_state",
+  "student_section",
+  "student",
+  "student_name",
+  "student_class",
+  "year_group",
+  "stream",
+  "column_break_student",
+  "approver",
+  "approver_name",
+  "stream_approvers",
+  "quota_section",
+  "billing_type",
+  "quota_period",
+  "allowed",
+  "taken",
+  "remaining",
+  "column_break_quota",
+  "approved_qty",
+  "free_qty",
+  "billable_qty",
+  "over_quota",
+  "rate",
+  "billable_amount",
+  "issue_section",
+  "issuance",
+  "sales_invoice",
+  "column_break_issue",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "LBR-.YYYY.-.#####",
+   "default": "LBR-.YYYY.-.#####",
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "student_id",
+   "fieldtype": "Data",
+   "label": "Student ID",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "teacher_email",
+   "fieldtype": "Data",
+   "options": "Email",
+   "label": "Teacher's School Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_request",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "Library Category",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "book",
+   "fieldtype": "Link",
+   "label": "Book",
+   "options": "Library Book",
+   "reqd": 1
+  },
+  {
+   "fieldname": "book_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "requested_qty",
+   "fieldtype": "Int",
+   "label": "Copies Requested",
+   "default": "1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "label": "Workflow State",
+   "options": "Workflow State",
+   "hidden": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "student_section",
+   "fieldtype": "Section Break",
+   "label": "Student and Approvers"
+  },
+  {
+   "fieldname": "student",
+   "fieldtype": "Link",
+   "label": "Student",
+   "options": "Student",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "student_name",
+   "fieldtype": "Data",
+   "label": "Student Name",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "student_class",
+   "fieldtype": "Data",
+   "label": "Class",
+   "read_only": 1
+  },
+  {
+   "fieldname": "year_group",
+   "fieldtype": "Int",
+   "label": "Year Group",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stream",
+   "fieldtype": "Data",
+   "label": "Stream",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_student",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approver",
+   "fieldtype": "Link",
+   "label": "Teacher (Approver)",
+   "options": "User",
+   "search_index": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "approver_name",
+   "fieldtype": "Data",
+   "label": "Teacher Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stream_approvers",
+   "fieldtype": "Small Text",
+   "label": "Stream Approvers",
+   "description": "From Library Settings. They may approve as well as the teacher.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quota_section",
+   "fieldtype": "Section Break",
+   "label": "Free Quota and Billing"
+  },
+  {
+   "fieldname": "billing_type",
+   "fieldtype": "Data",
+   "label": "Billing Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quota_period",
+   "fieldtype": "Data",
+   "label": "Quota Period",
+   "read_only": 1
+  },
+  {
+   "fieldname": "allowed",
+   "fieldtype": "Int",
+   "label": "Allowed",
+   "description": "Free copies per student in this category.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "taken",
+   "fieldtype": "Int",
+   "label": "Taken",
+   "description": "Copies of this category already issued this period, less returns.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remaining",
+   "fieldtype": "Int",
+   "label": "Remaining",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_quota",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_qty",
+   "fieldtype": "Int",
+   "label": "Copies Approved",
+   "in_list_view": 1,
+   "description": "Starts at the copies requested. The approver may lower it before approving, and the library before issuing."
+  },
+  {
+   "fieldname": "free_qty",
+   "fieldtype": "Int",
+   "label": "Free Copies",
+   "read_only": 1
+  },
+  {
+   "fieldname": "billable_qty",
+   "fieldtype": "Int",
+   "label": "Billed Copies",
+   "read_only": 1
+  },
+  {
+   "fieldname": "over_quota",
+   "fieldtype": "Check",
+   "label": "Over Quota",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Copies over the free quota are billed when the library issues them.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Price",
+   "read_only": 1
+  },
+  {
+   "fieldname": "billable_amount",
+   "fieldtype": "Currency",
+   "label": "Amount to Bill",
+   "read_only": 1
+  },
+  {
+   "fieldname": "issue_section",
+   "fieldtype": "Section Break",
+   "label": "Issue"
+  },
+  {
+   "fieldname": "issuance",
+   "fieldtype": "Link",
+   "label": "Issuance",
+   "options": "Library Book Issuance",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Student Bill",
+   "options": "Sales Invoice",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_issue",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Library Book Request",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-11 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Library",
+ "name": "Library Book Request",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "delete": 1,
+   "cancel": 1,
+   "amend": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "submit": 1
+  },
+  {
+   "role": "Library Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "delete": 1,
+   "cancel": 1,
+   "amend": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "submit": 1
+  },
+  {
+   "role": "Librarian",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "submit": 1
+  },
+  {
+   "role": "Library Approver",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "write": 1,
+   "report": 1
+  }
+ ],
+ "search_fields": "student,student_name,book_title",
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "student_name",
+ "track_changes": 1
+}

@@ -10,7 +10,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import flt
 
-from library.library import billing, school
+from library.library import billing, quota, school
 from library.library.stock import get_settings, refresh_books_for_items, require, warehouse_qty
 
 CANCEL_ROLES = {"Library Manager"}
@@ -47,25 +47,66 @@ class LibraryBookIssuance(Document):
 		self.customer = billing.student_customer(self.student)
 
 	def set_rows(self):
+		"""Check each book, then split Prepaid copies into free (within the quota) and billed lines.
+
+		Rows of the same book are merged first, so saving again gives the same lines.
+		"""
 		if not self.items:
 			frappe.throw(_("Add the books to issue."))
+		merged = {}
 		for row in self.items:
-			book = frappe.db.get_value("Library Book", row.book,
-				["book_title", "book_type", "item", "is_billable", "rate"], as_dict=True)
-			if book.book_type != "Issue":
-				frappe.throw(_("Row {0}: {1} is a lending book; lend it through Library Circulation.").format(
-					row.idx, book.book_title))
-			if not book.item:
-				frappe.throw(_("Row {0}: {1} has no item.").format(row.idx, book.book_title))
 			if flt(row.qty) <= 0:
 				frappe.throw(_("Row {0}: the quantity must be more than zero.").format(row.idx))
-			row.book_title, row.item, row.book_type = book.book_title, book.item, book.book_type
-			row.is_billable = book.is_billable
-			row.rate = flt(book.rate) if book.is_billable else 0
-			if book.is_billable and not row.rate:
-				frappe.throw(_("Row {0}: {1} is billable but has no rate.").format(row.idx, book.book_title))
-			row.amount = flt(row.qty) * flt(row.rate)
-			row.currency = self.currency
+			if row.book in merged:
+				merged[row.book] += flt(row.qty)
+			else:
+				merged[row.book] = flt(row.qty)
+		period = quota.get_period(self.posting_date, self.academic_year)
+		allocator = quota.Allocator(self.student, self.student_batch, period, exclude=self.name)
+		rows, over_quota = [], []
+		for idx, (book_name, qty) in enumerate(merged.items(), start=1):
+			book = frappe.db.get_value("Library Book", book_name,
+				["book_title", "book_type", "item", "is_billable", "rate", "category"], as_dict=True)
+			if not book:
+				frappe.throw(_("Row {0}: book {1} not found.").format(idx, book_name))
+			if book.book_type != "Issue":
+				frappe.throw(_("Row {0}: {1} is a lending book; lend it through Library Circulation.").format(
+					idx, book.book_title))
+			if not book.item:
+				frappe.throw(_("Row {0}: {1} has no item.").format(idx, book.book_title))
+			billing = quota.book_billing(book)
+			if billing == quota.PREPAID:
+				free = allocator.take(book.category, qty)
+				billed = qty - free
+				if billed:
+					over_quota.append((book.book_title, billed))
+			elif billing == quota.BILLABLE:
+				free, billed = 0, qty
+			else:
+				free, billed = qty, 0
+			if billed and not flt(book.rate):
+				if billing == quota.PREPAID:
+					frappe.throw(_("{0}: {1} copies are over {2}'s free quota, but the book has no price. "
+						"Set its price, or issue no more than {3}.").format(
+						book.book_title, f"{billed:g}", self.student_name, f"{free:g}"))
+				frappe.throw(_("Row {0}: {1} is billable but has no price.").format(idx, book.book_title))
+			if free:
+				rows.append(self.make_row(book_name, book, free, billable=False))
+			if billed:
+				rows.append(self.make_row(book_name, book, billed, billable=True))
+		self.set("items", rows)
+		if over_quota and not self.flags.ignore_quota_message:
+			frappe.msgprint(_("Over {0}'s free quota, billed at the book's price: {1}").format(
+				self.student_name, ", ".join(f"{title} ({qty:g})" for title, qty in over_quota)),
+				title=_("Over the free quota"), indicator="orange")
+
+	def make_row(self, book_name, book, qty, billable):
+		rate = flt(book.rate) if billable else 0
+		return {
+			"book": book_name, "book_title": book.book_title, "category": book.category, "item": book.item,
+			"book_type": book.book_type, "is_billable": 1 if billable else 0, "qty": qty, "rate": rate,
+			"amount": qty * rate, "currency": self.currency,
+		}
 
 	def set_totals(self):
 		self.total_qty = sum(flt(r.qty) for r in self.items)
