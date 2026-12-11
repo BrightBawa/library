@@ -222,6 +222,13 @@ class LibraryBookRequest(Document):
 	def before_cancel(self):
 		if frappe.session.user != "Administrator" and "Library Manager" not in frappe.get_roles():
 			frappe.throw(_("Only a Library Manager can cancel an issued request."), frappe.PermissionError)
+		# Frappe keeps the workflow state on cancel; move the request to the workflow's cancelled
+		# (docstatus 2) state, if it has one, so it is not listed as Issued.
+		workflow = self.meta.get_workflow()
+		state = workflow and frappe.db.get_value("Workflow Document State",
+			{"parent": workflow, "parenttype": "Workflow", "doc_status": "2"}, "state")
+		if state:
+			self.workflow_state = state
 
 	def on_cancel(self):
 		if self.issuance and frappe.db.get_value("Library Book Issuance", self.issuance, "docstatus") == 1:
