@@ -37,7 +37,10 @@ class LibraryBook(Document):
 		"""Billing follows the category: Rental lends; Billable bills every copy; Prepaid uses the quota."""
 		if not self.category:
 			return
-		billing = frappe.db.get_value("Library Category", self.category, "billing_type") or "Prepaid"
+		billing = frappe.db.get_value("Library Category", self.category, "billing_type")
+		if not billing:
+			# A category saved before billing types existed: the book keeps its own settings.
+			return
 		book_type = "Lending" if billing == "Rental" else "Issue"
 		if book_type != self.book_type and not self.is_new():
 			self.check_type_change(book_type)

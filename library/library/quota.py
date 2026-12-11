@@ -47,9 +47,11 @@ def category_billing(category):
 
 
 def book_billing(book):
-	"""Prepaid, Billable or Rental from the book's category; a book without one: Billable or None (free)."""
-	if book.get("category"):
-		return category_billing(book.category) or PREPAID
+	"""Prepaid, Billable or Rental from the book's category; a book without one (or whose category has
+	no billing type yet): Billable or None (free), from the book's own setting. Never Prepaid by default."""
+	billing = category_billing(book.get("category"))
+	if billing:
+		return billing
 	return BILLABLE if book.get("is_billable") else None
 
 

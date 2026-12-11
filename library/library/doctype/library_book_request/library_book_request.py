@@ -122,7 +122,7 @@ class LibraryBookRequest(Document):
 		if self.category and book.category != self.category:
 			frappe.throw(_("This book is not in the category selected."))
 		billing = quota.category_billing(book.category)
-		if not book.category or billing == quota.RENTAL or book.book_type != "Issue":
+		if billing not in (quota.PREPAID, quota.BILLABLE) or book.book_type != "Issue":
 			frappe.throw(_("This book cannot be requested here. Please ask at the library."))
 		self.category = book.category
 		self.book_title = book.book_title

@@ -8,3 +8,5 @@ library.patches.v2_0.create_library_manager_role
 library.patches.v2_0.fill_member_status_and_user
 library.patches.v2_0.remove_old_dashboard_records
 library.patches.v2_1.setup_book_requests
+library.patches.v2_1.install_book_request_workflow
+library.patches.v2_1.give_teachers_library_approver

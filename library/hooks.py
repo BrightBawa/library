@@ -67,13 +67,13 @@ scheduler_events = {
     ],
 }
 
-# Fixtures: the library's roles, its Role Profile, the Custom Fields linking Sales
-# Invoice, Stock Entry and Stock Reconciliation to library records, and the book request
-# workflow (its two new states) and assignment rule. Dashboards, charts, number cards, the
-# workspace, the request web form and its notification are standard module records under
-# library/library/*, synchronized by migrate; importing them as fixtures would edit
-# protected standard records (see cd890a7). Fixtures are re-imported on every migrate, so
-# change the workflow and assignment rule here, not in the desk.
+# Fixtures: the library's roles, its Role Profile and the Custom Fields linking Sales
+# Invoice, Stock Entry and Stock Reconciliation to library records. Dashboards, charts,
+# number cards, the workspace, the request web form and its notification are standard module
+# records under library/library/*, synchronized by migrate; importing them as fixtures would
+# edit protected standard records (see cd890a7). The book request workflow, its states and its
+# assignment rule are not fixtures (fixtures are re-imported on every migrate and would undo desk
+# changes): patches/v2_1/install_book_request_workflow.py creates them once.
 LIBRARY_CUSTOM_FIELDS = [
     f"{dt}-{field}"
     for dt, fields in (
@@ -89,10 +89,6 @@ fixtures = [
     {"dt": "Custom Field", "filters": [["name", "in", LIBRARY_CUSTOM_FIELDS]]},
     # A standard DocType cannot name its default print format itself.
     {"dt": "Property Setter", "filters": [["name", "in", ["Library Book Issuance-main-default_print_format"]]]},
-    # "Issued" and "Rejected", and the actions, are shared with other workflows: install.py creates them if missing.
-    {"dt": "Workflow State", "filters": [["name", "in", ["Pending Academic Approval", "Pending Library"]]]},
-    {"dt": "Workflow", "filters": [["name", "in", ["Library Book Request Workflow"]]]},
-    {"dt": "Assignment Rule", "filters": [["name", "in", ["Library Book Request Approver"]]]},
 ]
 
 # Apps

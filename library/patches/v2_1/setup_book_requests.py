@@ -8,7 +8,8 @@ not by saving the profiles, so no background job or document lock is involved.
 
 import frappe
 
-ROLE = "Library Approver"
+from library.library.book_request_setup import ROLE, add_role_row, ensure_role
+
 # Stream, years, class letters (empty: any letter). The approvers are the stream's Principal and
 # Vice Principals.
 STREAMS = (
@@ -26,30 +27,14 @@ def execute():
 	setup_settings()
 
 
-def ensure_role():
-	# Fixtures load after patches; the fixture then rewrites this record with the same values.
-	if not frappe.db.exists("Role", ROLE):
-		frappe.get_doc({"doctype": "Role", "role_name": ROLE, "desk_access": 1}).insert(ignore_permissions=True)
-
-
-def _add_role_row(parenttype, parent, parentfield):
-	if frappe.db.exists("Has Role", {"parenttype": parenttype, "parent": parent, "role": ROLE}):
-		return False
-	idx = (frappe.db.sql("select max(idx) from `tabHas Role` where parenttype = %s and parent = %s",
-		(parenttype, parent))[0][0] or 0) + 1
-	frappe.get_doc({"doctype": "Has Role", "parenttype": parenttype, "parent": parent, "parentfield": parentfield,
-		"role": ROLE, "idx": idx}).db_insert()
-	return True
-
-
 def add_role_to_profile(profile):
 	if not frappe.db.exists("Role Profile", profile):
 		print(f"Role Profile {profile} not found; skipped")
 		return
-	_add_role_row("Role Profile", profile, "roles")
+	add_role_row("Role Profile", profile)
 	frappe.clear_document_cache("Role Profile", profile)
 	for user in frappe.get_all("User Role Profile", filters={"role_profile": profile}, pluck="parent"):
-		if _add_role_row("User", user, "roles"):
+		if add_role_row("User", user):
 			print(f"{ROLE} given to {user} ({profile})")
 		frappe.clear_cache(user=user)
 
